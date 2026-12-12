@@ -27,7 +27,35 @@
             ////Inheritance is better than duplicating code because it lets you write the shared code once in the parent class and reuse it across all child classes. This makes the code cleaner, easier to maintain, and less likely to have bugs—if you need to change or fix something, you only update it in one place instead of editing every class
             #endregion
 
+            #region Q3
+            //Smart Delivery Management System..
+            Console.WriteLine("Enter Delivery Center Name:");
+            string centerName = Console.ReadLine()!;
+            DeliveryCenter center = new DeliveryCenter(centerName);
 
+            StandardShipment standard = new StandardShipment("SH001", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir", 10));
+            ExpressShipment express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, new DeliveryAddress("Giza", "Dokki", 5), 30);
+            InternationalShipment international = new InternationalShipment("SH003", "Television", 8, 120, new DeliveryAddress("Berlin", "Main St", 12), "Germany", 100);
+
+            Console.WriteLine();
+            if (center.AddShipment(standard))
+                Console.WriteLine("Shipment Added Successfully.");
+            if (center.AddShipment(express))
+                Console.WriteLine("Shipment Added Successfully.");
+            if (center.AddShipment(international))
+                Console.WriteLine("Shipment Added Successfully.");
+
+            Console.WriteLine();
+            center.PrintAllShipments();
+
+            Console.WriteLine("Enter Tracking Code to Remove:");
+            string removeCode = Console.ReadLine()!;
+            bool removed = center.RemoveShipment(removeCode);
+            Console.WriteLine(removed ? "\nShipment Removed Successfully.\n" : "\nShipment not found.\n");
+
+            center.PrintAllShipments("Remaining Shipments");
+
+            #endregion
         }
     }
 }
