@@ -38,6 +38,11 @@ namespace C__OOP_Assignment
             CustomsFee = customsFee;
         }
 
+        public virtual void GenerateCustomsReport()
+        {
+            Console.WriteLine($"Customs Report for {TrackingCode} -> Destination: {DestinationCountry}, Customs Fee: {CustomsFee} EGP");
+        }
+
         public override void PrintShipment()
         {
             Console.WriteLine("International Shipment\n");

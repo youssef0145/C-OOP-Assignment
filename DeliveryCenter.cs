@@ -7,6 +7,7 @@ namespace C__OOP_Assignment
     public class DeliveryCenter
     {
         public string CenterName { get; set; }
+        public Driver? Driver { get; set; }
         private Shipment?[] _shipments = new Shipment?[20];
 
         public DeliveryCenter(string centerName)
@@ -68,32 +69,26 @@ namespace C__OOP_Assignment
             return false;
         }
 
-        public void PrintAllShipments(string? customTitle = null)
+        public void PrintAllShipments()
         {
             Console.WriteLine("=======================================");
-            Console.WriteLine(customTitle ?? $"Delivery Center : {CenterName}");
-            Console.WriteLine("=======================================");
+            Console.WriteLine("Delivery Center");
+            Console.WriteLine("=======================================\n");
 
-            bool hasShipments = false;
-            bool isFirst = true;
-
-            for (int i = 0; i < _shipments.Length; i++)
+            if (Driver != null)
             {
-                if (_shipments[i] != null)
-                {
-                    if (!isFirst)
-                        Console.WriteLine("\n---------------------------------------\n");
-
-                    _shipments[i]!.PrintShipment();
-                    isFirst = false;
-                    hasShipments = true;
-                }
+                Console.WriteLine($"Driver : {Driver.FullName}\n");
             }
 
-            if (!hasShipments)
-                Console.WriteLine("No shipments found.");
-
-            Console.WriteLine();
+            foreach (Shipment? shipment in _shipments)
+            {
+                if (shipment != null)
+                {
+                    Console.WriteLine("---------------------------------------\n");
+                    shipment.PrintShipment();
+                    Console.WriteLine();
+                }
+            }
         }
     }
 }
