@@ -5,27 +5,15 @@
         static void Main(string[] args)
         {
             #region Q1
-            //What is the difference between a class and a struct?
-            ////A class is a reference type and gets stored in the heap, while a struct is a value type and is stored in the stack.
-            ////When you copy a class object, both variables point to the same object in memory, so changing one affects the other.
-            ////With a struct, it creates a completely separate copy of the data. Also, classes support inheritance and can take a null value, while structs cannot inherit from other classes or structs and cannot be null unless we make them nullable.
-
-            // Why are classes more suitable than structs for large applications?
-            ////Classes are better for large applications because big projects need OOP features like inheritance and polymorphism to organize and reuse code, which structs don't support.
-            ////Also, passing large structs to methods copies all their data every time, which hurts performance and uses more memory, whereas classes only pass the reference. Finally,
-            ////in big apps different parts of the code often need to share and update the same object, which is easy with classes.
+            //1)
+            //a) Method Overloading happens in the same class when you have multiple methods with the same name but different parameters (different number or types of parameters). Method Overriding happens between a parent class and a child class when the child class provides its own implementation of a method that already exists in the parent class with the exact same name and parameters, using virtual and override.
+            //b) Static Binding (Early Binding) happens at compile time, where the compiler already knows which method to call, like in method overloading. Dynamic Binding (Late Binding) happens at runtime, where the program decides which overridden method to run based on the actual object type, not the reference type.
+            //2)
+            //a) The sealed keyword on a class prevents any other class from inheriting from it.
+            //b) A sealed class cannot be inherited at all, while a sealed method is inside a normal class that can still be inherited, but child classes are not allowed to override that specific method anymore.
+            //c) No, a sealed method cannot be overridden because marking it as sealed is specifically meant to stop any further derived classes from changing its implementation.
             #endregion
 
-            #region Q2
-            // Which class is the parent class?
-            ////Shipment
-            //Which class is the child class?
-            ////ExpressShipment
-            // What members are inherited by ExpressShipment?
-            ////ExpressShipment inherits the TrackingCode property from Shipment
-            //Why is inheritance better than duplicating the same code in multiple classes?
-            ////Inheritance is better than duplicating code because it lets you write the shared code once in the parent class and reuse it across all child classes. This makes the code cleaner, easier to maintain, and less likely to have bugs—if you need to change or fix something, you only update it in one place instead of editing every class
-            #endregion
 
             #region Q3
             //Smart Delivery Management System..
